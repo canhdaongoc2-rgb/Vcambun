@@ -8,5 +8,4 @@ TWEAK_NAME = VCam
 VCam_FILES = Tweak.xm
 VCam_FRAMEWORKS = UIKit AVFoundation CoreMedia CoreVideo CoreImage QuartzCore
 VCam_CFLAGS = -fobjc-arc
-
-include $(THEOS_MAKE_PATH)/tweak.mk
+VCam_FILTER = com.apple.camera com.zhiliaoapp.musically com.burbn.instagram com.toyopagroup.picaboo com.atebits.Tweetie2 com.google.ios.youtube com.tencent.xin com.whatsapp com.facebook.Facebook com.facebook.Messenger com.skype.skype com.zoom.videomeetings com.google.Tachyon com.microsoft.teams com.hammerandchisel.discord com.linkedin.LinkedIn com.imo.im com.kwai.video com.snapchat.snapchat
