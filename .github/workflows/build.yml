@@ -23,6 +23,8 @@ jobs:
         run: |
           mkdir -p $THEOS/sdks
           cd $THEOS/sdks
+          # Xóa các SDK cũ để tránh xung đột thư mục
+          rm -rf *.sdk
           curl -L -o sdks.zip https://github.com/theos/sdks/archive/refs/heads/master.zip
           unzip -q sdks.zip
           mv sdks-master/*.sdk .
