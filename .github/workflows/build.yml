@@ -8,16 +8,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install GNU Make
+        run: brew install make
+
+      - name: Add GNU Make to PATH
+        run: echo "$(brew --prefix)/opt/make/libexec/gnubin" >> $GITHUB_PATH
+
       - name: Install Theos
         run: |
           NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
 
+      - name: Install iOS SDKs
+        run: |
+          mkdir -p $THEOS/sdks
+          cd $THEOS/sdks
+          curl -L -o sdks.zip https://github.com/theos/sdks/archive/refs/heads/master.zip
+          unzip -q sdks.zip
+          mv sdks-master/*.sdk .
+          rm -rf sdks-master sdks.zip
+
       - name: Build
         run: |
           export THEOS=$HOME/theos
           mkdir -p packages
-          THEOS_PACKAGE_SCHEME=rootless make clean package FINALPACKAGE=1 -j$(sysctl -n hw.ncpu)
+          THEOS_PACKAGE_SCHEME=rootless make package FINALPACKAGE=1
 
       - uses: actions/upload-artifact@v4
         with:
